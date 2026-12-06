@@ -10,17 +10,17 @@ ros: ROS 1 Melodic (dataset recorded with Kinetic)
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/fetch_data.sh, docker/demo/{run_demo.sh, utbm_play_headless.launch, loam_velodyne_headless.launch, lego_loam_headless.launch, rate_check.py, traj_recorder.py, eval_traj.py, baginfo_tail.py}
 base_image: osrf/ros:melodic-desktop-full
-gpu_required: no
+gpu_required: "no"
 data: downloaded first 640 MiB of the public 2018-07-19 non-image rosbag (3.1 GB total; ~194 s of driving) + its 1.2 MB index tail, via HTTP Range, no account
 demo: whole-sequence topic rates from the bag index + live headless playback with the dataset launch file (rates vs paper Fig. 4), then loam_velodyne (and LeGO-LOAM) on the first 180 s, evaluated against GPS-RTK and against the repo's published result files
 run_command: docker/fetch_data.sh <data> && docker build -t osrr/epan-utbm__utbm_robocar_dataset:demo . && docker run --rm --name osrr_utbm -e ROS_DOMAIN_ID=252 -e RUN_LEGO=1 -v <data>:/data osrr/epan-utbm__utbm_robocar_dataset:demo
 result: success
-result_detail: all 9 sensor streams match the paper's rates (Velodyne 2x10, ibeo 12.5, SICK 50, IMU 100, NMEA 15 Hz; derived clouds ~47.5k pts @10 Hz, RTK fix 5 Hz); first 180 s (1130 m): loam_velodyne ATE 4.56 m (repo's result 8.77 m), LeGO-LOAM ATE 3.40 m (repo 3.45 m); PASS
+result_detail: "all 9 sensor streams match the paper's rates (Velodyne 2x10, ibeo 12.5, SICK 50, IMU 100, NMEA 15 Hz; derived clouds ~47.5k pts @10 Hz, RTK fix 5 Hz); first 180 s (1130 m): loam_velodyne ATE 4.56 m (repo's result 8.77 m), LeGO-LOAM ATE 3.40 m (repo 3.45 m); PASS"
 fixes: ROS apt key refreshed (expired 2025) and packages.ros.org melodic repo instead of the snapshot list; GTSAM from ppa:borglab/gtsam-release-4.0; generate cloud_msgs before building LeGO-LOAM (missing dependency); drop -march=native from loam_velodyne (multiScanRegistration segfault, exit -11, with distro PCL); copy sub-packages into the workspace (repo root is itself a catkin package); headless launch files (no rviz, no ibeo/camera tools); truncated bag reindexed
 image_size: 2.82 GB
 build_minutes: 6
 work_minutes: 45
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
