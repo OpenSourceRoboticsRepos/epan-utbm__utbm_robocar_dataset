@@ -58,3 +58,10 @@ docker run --rm --name osrr_utbm -e ROS_DOMAIN_ID=252 -v /path/to/data:/data osr
   on the same fraction of the sequence; (4) `RUN_LEGO=1` adds LeGO-LOAM at 1x. Ends with `[demo] RESULT: PASS|FAIL`;
   outputs in `/data/out`.
 - ROS 1 master on port 11552 (`ROS_MASTER_URI`). CPU only.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/epan-utbm__utbm_robocar_dataset:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/epan-utbm__utbm_robocar_dataset:demo osrr/epan-utbm__utbm_robocar_dataset:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
