@@ -1,0 +1,37 @@
+<!-- Headless version of launch/utbm_dataset_play.launch for the non-image bags: Velodyne packet->cloud
+     conversion (left/right, same params as upstream), GNSS (NMEA -> NavSatFix -> UTM odometry, repo's
+     Magellan driver) and the static tf tree. Omitted: rviz, cameras (non-image bag) and the ibeo
+     sick_ldmrs_tools post-processing (not released for Melodic; the bag already holds /cloud and /objects).
+     rosbag play is started by run_demo.sh. -->
+<launch>
+  <param name="use_sim_time" value="true"/>
+  <group ns="hdl32e_left">
+    <node pkg="nodelet" type="nodelet" name="velodyne_left_nodelet_manager" args="manager"/>
+    <node pkg="nodelet" type="nodelet" name="cloud_nodelet" args="load velodyne_pointcloud/CloudNodelet velodyne_left_nodelet_manager">
+      <param name="calibration" value="$(find velodyne_pointcloud)/params/32db.yaml"/>
+      <param name="min_range" value="0.4"/>
+      <param name="max_range" value="130.0"/>
+      <param name="view_direction" value="3.1415926"/>
+      <param name="view_width" value="5.4769"/>
+    </node>
+  </group>
+  <group ns="hdl32e_right">
+    <node pkg="nodelet" type="nodelet" name="velodyne_right_nodelet_manager" args="manager"/>
+    <node pkg="nodelet" type="nodelet" name="cloud_nodelet" args="load velodyne_pointcloud/CloudNodelet velodyne_right_nodelet_manager">
+      <param name="calibration" value="$(find velodyne_pointcloud)/params/32db.yaml"/>
+      <param name="min_range" value="0.4"/>
+      <param name="max_range" value="130.0"/>
+      <param name="view_direction" value="0.0"/>
+      <param name="view_width" value="5.4769"/>
+    </node>
+  </group>
+  <node pkg="nmea_navsat_driver" type="nmea_topic_driver" name="nmea_topic_driver"/>
+  <node pkg="gps_common" type="utm_odometry_node" name="utm_odometry_node"/>
+  <node pkg="magellan_proflex500_driver" type="magellan_proflex500_driver" name="magellan_proflex500_driver"/>
+  <node pkg="tf" type="static_transform_publisher" name="velodyne_left" args="-0.5 1.4 1.5 0 0 0 base_link velodyne_left 100"/>
+  <node pkg="tf" type="static_transform_publisher" name="velodyne_right" args="0.5 1.4 1.5 0 0 0 base_link velodyne_right 100"/>
+  <node pkg="tf" type="static_transform_publisher" name="ldmrs" args="0 3.6 0 1.57 0 0 base_link ldmrs 100"/>
+  <node pkg="tf" type="static_transform_publisher" name="laser" args="-0.5 3.78 0 1.68 0 3.14 base_link laser 100"/>
+  <node pkg="tf" type="static_transform_publisher" name="base_imu" args="0 0 0 0 0 0 base_link base_imu 100"/>
+  <node pkg="tf" type="static_transform_publisher" name="navsat" args="0 0 0 0 0 0 base_link navsat 100"/>
+</launch>
