@@ -130,7 +130,8 @@ below 2%.
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2020/repos/epan-utbm__utbm_robocar_dataset
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/epan-utbm__utbm_robocar_dataset.git
+cd epan-utbm__utbm_robocar_dataset
 docker/fetch_data.sh /data/ecervera/replication_scratch/epan-utbm__utbm_robocar_dataset/data     # 640 MiB, ~7 min
 docker build --progress=plain -t osrr/epan-utbm__utbm_robocar_dataset:demo .
 docker run --rm --name osrr_utbm -e ROS_DOMAIN_ID=252 -e RUN_LEGO=1 \
